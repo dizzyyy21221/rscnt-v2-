@@ -1,0 +1,181 @@
+@echo off
+title RSCNT V2
+chcp 65001 >nul
+color 0C
+mode con: cols=110 lines=40
+setlocal EnableDelayedExpansion
+
+:main
+cls
+echo.
+echo  ________      ________       ________      ________       _________        ___      ___   _______     
+echo ^|\   __  \    ^|\   ____\     ^|\   ____\    ^|\   ___  \    ^|\___   ___\     ^|\  \    /  /^| /  ___  \    
+echo \ \  \^\  \   \ \  \___^|_    \ \  \___^|    \ \  \\ \  \   \^|___ \  \_^|     \ \  \  /  / //__/^|_/  /^|   
+echo  \ \   _  _\   \ \_____  \    \ \  \        \ \  \\ \  \       \ \  \       \ \  \/  / / ^|__^|//  / /   
+echo   \ \  \\  \^|   \^|____^\  \    \ \  \____    \ \  \\ \  \       \ \  \       \ \    / /      /  /_/__  
+echo    \ \__\\ _\     ____\_\  \    \ \_______\   \ \__\\ \__\       \ \__\       \ \__/ /      ^|\________\
+echo     \^|__^\^|__^|   ^|\_________\    \^|_______^|    \^|__^| \^|__^|        \^|__^|        \^|__^|/        \^|_______^|
+echo                  \^|_________^|                                                                          
+echo.                                                                                                      
+echo.                                                                                                      
+echo.     [v2.0] by e9o
+echo.    ---------------------------------------------------------
+echo.    [1] ║ Network Tools
+echo.    [2] ║ System Info
+echo.    [3] ║ Launch Utilities
+echo.    [4] ║ Tools Folder
+echo.    [5] ║ Credits
+echo.    [6] ║ Exit
+echo.
+set /p "choice=    Select option [1-6] then press ENTER: "
+
+if "%choice%"=="1" goto :network_tools
+if "%choice%"=="2" goto :sysinfo
+if "%choice%"=="3" goto :launch_utils
+if "%choice%"=="4" goto :open_tools
+if "%choice%"=="5" goto :credits
+if "%choice%"=="6" goto :exit
+goto :main
+
+:network_tools
+cls
+echo. ┌───────────── NETWORK TOOLS ──────────────┐
+echo. │ [1] IP Info                               │
+echo. │ [2] Ping Test                            │
+echo. │ [3] Traceroute                          │
+echo. │ [4] DNS Flush                           │
+echo. │ [5] Back                               │
+echo. └─────────────────────────────────────────┘
+echo.
+set /p "choice=    Select option [1-5] then press ENTER: "
+
+if "%choice%"=="1" goto :ipinfo
+if "%choice%"=="2" goto :pingtest
+if "%choice%"=="3" goto :traceroute
+if "%choice%"=="4" goto :flushdns
+if "%choice%"=="5" goto :main
+goto :network_tools
+
+:ipinfo
+cls
+echo Your IP Info:
+echo.
+echo Hostname: %COMPUTERNAME%
+ipconfig | findstr /i "IPv4"
+echo.
+pause
+goto :network_tools
+
+:pingtest
+cls
+set /p "target=Enter domain or IP to ping: "
+echo.
+ping %target% -n 4
+echo.
+pause
+goto :network_tools
+
+:traceroute
+cls
+set /p "target=Enter domain or IP to trace: "
+echo.
+tracert -d %target%
+echo.
+pause
+goto :network_tools
+
+:flushdns
+cls
+ipconfig /flushdns
+echo.
+echo DNS cache cleared.
+pause
+goto :network_tools
+
+:sysinfo
+cls
+echo Gathering system information...
+echo.
+systeminfo | findstr /B /C:"Host Name" /C:"OS Name" /C:"OS Version" /C:"System Manufacturer" /C:"System Model" /C:"System Type" /C:"Processor(s)" /C:"Total Physical Memory"
+echo.
+pause
+goto :main
+
+:launch_utils
+cls
+echo. ┌──────────── LAUNCH UTILITIES ───────────┐
+echo. │ [1] Process Hacker                      │
+echo. │ [2] Wireshark                           │
+echo. │ [3] PuTTY                              │
+echo. │ [4] Back                              │
+echo. └─────────────────────────────────────────┘
+echo.
+set /p "choice=    Select option [1-4] then press ENTER: "
+
+if "%choice%"=="1" (
+    if exist "tools\processhacker.exe" (
+        start "" "tools\processhacker.exe"
+    ) else if exist "tools\processhacker2.exe" (
+        start "" "tools\processhacker2.exe"
+    ) else (
+        echo Process Hacker not found in tools folder
+        pause
+    )
+)
+if "%choice%"=="2" (
+    if exist "tools\wireshark.exe" (
+        start "" "tools\wireshark.exe"
+    ) else (
+        echo Wireshark not found in tools folder
+        pause
+    )
+)
+if "%choice%"=="3" (
+    if exist "tools\putty.exe" (
+        start "" "tools\putty.exe"
+    ) else (
+        echo PuTTY not found in tools folder
+        pause
+    )
+)
+if "%choice%"=="4" goto :main
+goto :launch_utils
+
+:open_tools
+if not exist "tools\" (
+    mkdir "tools"
+    echo Created tools folder
+    echo.
+    echo Place your utilities in this folder:
+    echo %cd%\tools
+    echo.
+    pause
+)
+explorer "tools"
+goto :main
+
+:credits
+cls
+echo RSCNT V2
+echo Created by e9o
+echo GitHub: https://github.com/dizzyyy21221
+echo.
+echo  ██▀███    ██████  ▄████▄   ███▄    █ ▄▄▄█████▓    ██▒   █▓
+echo ▓██ ▒ ██▒▒██    ▒ ▒██▀ ▀█   ██ ▀█   █ ▓  ██▒ ▓▒   ▓██░   █▒
+echo ▓██ ░▄█ ▒░ ▓██▄   ▒▓█    ▄ ▓██  ▀█ ██▒▒ ▓██░ ▒░    ▓██  █▒░
+echo ▒██▀▀█▄    ▒   ██▒▒▓▓▄ ▄██▒▓██▒  ▐▌██▒░ ▓██▓ ░      ▒██ █░░
+echo ░██▓ ▒██▒▒██████▒▒▒ ▓███▀ ░▒██░   ▓██░  ▒██▒ ░       ▒▀█░  
+echo ░ ▒▓ ░▒▓░▒ ▒▓▒ ▒ ░░ ░▒ ▒  ░░ ▒░   ▒ ▒   ▒ ░░         ░ ▐░  
+echo   ░▒ ░ ▒░░ ░▒  ░ ░  ░  ▒   ░ ░░   ░ ▒░    ░          ░ ░░  
+echo   ░░   ░ ░  ░  ░  ░           ░   ░ ░   ░              ░░  
+echo    ░           ░  ░ ░               ░                   ░  
+echo                 ░                                    ░  
+pause
+goto :main
+
+:exit
+cls
+echo.
+echo Exiting RSCNT V2...
+timeout /t 2 >nul
+exit /b
